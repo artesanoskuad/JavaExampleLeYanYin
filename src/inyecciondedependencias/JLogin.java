@@ -5,17 +5,58 @@
  */
 package inyecciondedependencias;
 
+import inyecciondedependencias.language.LoginLanguage;
+import inyecciondedependencias.language.LoginLanguageEn;
+import inyecciondedependencias.language.LoginLanguageEs;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author harttin.arce
  */
 public class JLogin extends javax.swing.JFrame {
+    
+    private LoginLanguage spanish;
+    private LoginLanguage english;
+    private LoginLanguage currentLanguage;
+    private LoginController loginController;
 
     /**
      * Creates new form JLogin
      */
+    public JLogin(LoginLanguage loginLanguage) {
+        this();
+        setLoginLanguage(loginLanguage);
+    }
+    
     public JLogin() {
-        initComponents();
+        initComponents(); 
+        spanish = new LoginLanguageEs();
+        english = new LoginLanguageEn();
+        setLoginLanguage(spanish);
+        loginController = new LoginController();
+    }
+    
+    public void setLoginLanguage(LoginLanguage loginLanguage) {
+        this.currentLanguage = loginLanguage;
+        lblTitle.setText(loginLanguage.getTitle());
+        // TODO: Validar cambio de Hint que no funciona 
+        if(
+                txtUser.getText().equals(spanish.getUserHint()) ||
+                txtUser.getText().equals(english.getUserHint())
+        ){
+            txtUser.setText(loginLanguage.getUserHint());
+        } 
+        lblUser.setText(loginLanguage.getUserTitle());
+        lblPass.setText(loginLanguage.getPasswordTitle());
+        // TODO: Validar cambio de Hint que no funciona 
+        if(
+                txtPass.getText().equals(spanish.getPasswordHint()) ||
+                txtPass.getText().equals(english.getPasswordHint())
+        ){
+            txtPass.setText(loginLanguage.getPasswordHint());
+        }
+        btnEntrar.setText(loginLanguage.getButtonText());
     }
 
     /**
@@ -27,21 +68,188 @@ public class JLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        lblUser = new javax.swing.JLabel();
+        txtUser = new javax.swing.JTextField();
+        lblPass = new javax.swing.JLabel();
+        txtPass = new javax.swing.JTextField();
+        btnEntrar = new javax.swing.JButton();
+        cbxLanguage = new javax.swing.JComboBox<>();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
+
+        lblTitle.setText("Login");
+
+        lblUser.setText("Usuario");
+
+        txtUser.setText("Ingresar Usuario");
+        txtUser.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtUserFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtUserFocusLost(evt);
+            }
+        });
+
+        lblPass.setText("Password");
+
+        txtPass.setText("Ingresar Clave");
+        txtPass.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtPassFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtPassFocusLost(evt);
+            }
+        });
+        txtPass.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPassActionPerformed(evt);
+            }
+        });
+
+        btnEntrar.setText("Entrar");
+        btnEntrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEntrarActionPerformed(evt);
+            }
+        });
+
+        cbxLanguage.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Español", "English" }));
+        cbxLanguage.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbxLanguageActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblUser)
+                            .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblPass)
+                            .addComponent(txtPass, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(113, 113, 113)
+                        .addComponent(btnEntrar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(148, 148, 148)
+                        .addComponent(lblTitle)))
+                .addContainerGap(70, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(cbxLanguage, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(lblTitle)
+                .addGap(37, 37, 37)
+                .addComponent(lblUser)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPass)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPass, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnEntrar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addComponent(cbxLanguage, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPassActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPassActionPerformed
+
+    private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
+        String user = txtUser.getText(); 
+        String pass = txtPass.getText();
+
+        try {
+            
+        if(loginController.isValidUser(user, pass)) {
+            JOptionPane.showMessageDialog(rootPane, "Usuario valido");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Usuario incorrecto");
+        }
+        } catch(UserInvalidException userInvalidException){
+            JOptionPane.showMessageDialog(rootPane, userInvalidException.getMessage());
+            txtUser.requestFocus();
+        } catch(PasswordInvalidException passwordException){
+            JOptionPane.showMessageDialog(rootPane, passwordException.getMessage());
+            txtPass.requestFocus();
+        } 
+    }//GEN-LAST:event_btnEntrarActionPerformed
+
+    private void cbxLanguageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxLanguageActionPerformed
+
+        int indice = cbxLanguage.getSelectedIndex();
+        if(indice == 0) {
+            // Spanish
+            setLoginLanguage(spanish);
+        } else {
+            // English
+            setLoginLanguage(english);
+        }
+
+    }//GEN-LAST:event_cbxLanguageActionPerformed
+
+    private void txtUserFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUserFocusGained
+        if(txtUser.getText().equals(currentLanguage.getUserHint())){
+            txtUser.setText("");
+        } 
+    }//GEN-LAST:event_txtUserFocusGained
+
+    private void txtUserFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUserFocusLost
+        if(txtUser.getText().isBlank()) {
+            txtUser.setText(currentLanguage.getUserHint());
+        }
+    }//GEN-LAST:event_txtUserFocusLost
+
+    private void txtPassFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPassFocusGained
+        if(txtPass.getText().equals(currentLanguage.getPasswordHint())){
+            txtPass.setText("");
+        }
+    }//GEN-LAST:event_txtPassFocusGained
+
+    private void txtPassFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPassFocusLost
+        if(txtPass.getText().isBlank()){
+            txtPass.setText(currentLanguage.getPasswordHint());
+        }
+    }//GEN-LAST:event_txtPassFocusLost
 
     /**
      * @param args the command line arguments
@@ -79,5 +287,14 @@ public class JLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEntrar;
+    private javax.swing.JComboBox<String> cbxLanguage;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblPass;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblUser;
+    private javax.swing.JTextField txtPass;
+    private javax.swing.JTextField txtUser;
     // End of variables declaration//GEN-END:variables
+    
 }
